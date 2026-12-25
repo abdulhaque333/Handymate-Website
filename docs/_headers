@@ -1,0 +1,8 @@
+# Cloudflare Pages headers (same rules as netlify.toml, which Cloudflare ignores)
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
