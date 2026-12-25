@@ -432,8 +432,8 @@
   .drawer-overlay{position:fixed;inset:0;background:rgba(15,34,64,.5);backdrop-filter:blur(2px);z-index:90;opacity:0;transition:opacity .3s}
   .drawer-overlay.show{opacity:1}
   .drawer{position:fixed;top:0;left:0;height:100dvh;width:min(380px,88vw);z-index:100;background:#fff;
-    box-shadow:30px 0 80px -30px rgba(15,34,64,.4);transform:translateX(-102%);transition:transform .34s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
-  .drawer.show{transform:translateX(0)}
+    transform:translateX(-102%);transition:transform .34s cubic-bezier(.2,.7,.2,1),box-shadow .34s;display:flex;flex-direction:column}
+  .drawer.show{transform:translateX(0);box-shadow:30px 0 80px -30px rgba(15,34,64,.4)}
   .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);padding-top:calc(16px + env(safe-area-inset-top))}
   .drawer-head .brand{font-size:1.02rem;color:var(--ink)}
   .drawer-head .brand img{width:40px;height:40px;border-radius:50%}
