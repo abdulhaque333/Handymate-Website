@@ -208,7 +208,7 @@
   .sr-head{padding:11px 16px 7px;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700;font-family:'Poppins'}
 
   /* Hero */
-  .hero{padding:70px 0 80px;position:relative;overflow:hidden}
+  .hero{padding:32px 0 44px;position:relative;overflow:hidden}
   .hero::before{content:"";position:absolute;top:-160px;right:-120px;width:520px;height:520px;border-radius:50%;
     background:radial-gradient(circle,rgba(14,155,180,.12),transparent 68%);z-index:-1}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
@@ -226,21 +226,25 @@
   .stars{color:var(--amber);letter-spacing:1px}
   .hero-trust small{color:var(--muted);font-size:.9rem;display:block}
   /* Hero visual */
-  .hero-visual{position:relative}
-  .hero-photo{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3.4}
-  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
-  .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,34,64,.28))}
+  .hero-visual{position:relative;width:100%;max-width:330px;margin:0 auto}
+  /* Moving + aircon photos, never cropped: stacked on desktop, side by side (equal height) below 920px */
+  .hero-photos{display:flex;flex-direction:column;gap:14px}
+  .hero-photo{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .hero-photo img{display:block;width:100%;height:auto}
   .hero-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:11px}
   .hero-card .hc-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto}
   .hero-card .hc-ic svg{width:21px;height:21px}
   .hero-card b{display:block;font-family:'Poppins';font-weight:700;color:var(--ink);font-size:.95rem;line-height:1.2}
   .hero-card span{font-size:.78rem;color:var(--muted)}
-  .hc-rating{top:18px;left:-18px}
+  .hc-rating{top:250px;left:-96px}
   .hc-rating .hc-ic{background:var(--amber-soft);color:var(--amber-d)}
-  .hc-guard{bottom:18px;right:-18px}
+  .hc-guard{bottom:18px;right:-96px}
   .hc-guard .hc-ic{background:#eafaf0;color:#16a34a}
   @media(max-width:920px){.hero{padding:48px 0 56px}.hero-grid{grid-template-columns:1fr;gap:34px}
-    .hero-photo{aspect-ratio:16/11;max-height:380px}.hc-rating{left:10px}.hc-guard{right:10px}}
+    .hero-visual{max-width:640px;margin:0;display:flex;flex-wrap:wrap;gap:12px}
+    .hero-photos{flex-direction:row;gap:10px;width:100%}
+    .hp-moving{flex:800 1 0}.hp-ac{flex:1010 1 0} /* 800/671 : 548/364 */
+    .hero-card{position:static;flex:1 1 0}}
   @media(max-width:600px){
     .searchwrap .wrap{padding:10px 0}
     .hero{padding:14px 0 26px}
@@ -250,7 +254,13 @@
     .hero p.sub{font-size:.95rem;line-height:1.5;margin-bottom:14px}
     .hero-actions{gap:10px}
     .hero-actions .btn{padding:12px 22px;font-size:.93rem}
-    .hero-photo{max-height:300px}
+    .hero-photo{border-radius:14px}
+    .hero-visual{gap:10px}
+    .hero-card{padding:9px 10px;gap:8px;box-shadow:var(--shadow-sm)}
+    .hero-card .hc-ic{width:32px;height:32px}
+    .hero-card .hc-ic svg{width:17px;height:17px}
+    .hero-card b{font-size:.82rem}
+    .hero-card span{font-size:.7rem}
     .services{padding:24px 0 36px}
     .services .eyebrow{margin-bottom:10px}
     .services .sgrid{margin-top:16px}
@@ -614,7 +624,10 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="hero-photo"><img src="img/hero.jpg" alt="Professional handyman working on a home repair in the Maldives" width="940" height="788" fetchpriority="high" decoding="async" /></div>
+      <div class="hero-photos">
+        <div class="hero-photo hp-moving"><img src="img/moving.jpg" alt="HandyMate team moving a sofa during an apartment move" width="800" height="671" fetchpriority="high" decoding="async" /></div>
+        <div class="hero-photo hp-ac"><img src="img/aircon.jpg" alt="Technician repairing a wall-mounted air conditioner" width="548" height="364" fetchpriority="high" decoding="async" /></div>
+      </div>
       <div class="hero-card hc-rating"><span class="hc-ic"><svg><use href="#wa"/></svg></span><span><b>Free quote</b><span>No advance payment</span></span></div>
       <div class="hero-card hc-guard"><span class="hc-ic"><svg><use href="#shield"/></svg></span><span><b data-i18n="hero.guard">Work guaranteed</b><span data-i18n="hero.guardsub">Skilled, trusted team</span></span></div>
     </div>
